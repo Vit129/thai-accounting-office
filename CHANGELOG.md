@@ -2,6 +2,16 @@
 
 All notable changes to **thai-accounting-office** are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and it follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-26
+
+### Changed
+- `accountant-graph` reports the same version as the plugin.
+- Copyright notice lists the co-authors (`LICENSE`, `NOTICE`).
+- CI is removed. Run `make start` (tests and package build) locally before a pull request.
+
+### Added
+- `make` commands for test, build and preview, and project documents for contributors.
+
 ## [0.5.0] - 2026-10-21
 
 ### Added

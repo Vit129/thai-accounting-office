@@ -12,7 +12,7 @@
 
 ## Build and checks
 
-`make test` runs `python3 -m unittest discover -s tests -v`. `make build` runs `bash scripts/build.sh`, which compiles graph scripts, runs tests, validates package content, and writes `.plugin` and `.zip` artifacts under ignored `dist/`. `make start` runs test then build. Pull request CI runs the tests and build script.
+`make test` runs `python3 -m unittest discover -s tests -v`. `make build` runs `bash scripts/build.sh`, which compiles graph scripts, runs tests, validates package content, and writes `.plugin` and `.zip` artifacts under ignored `dist/`. `make start` runs test then build. There is no CI; run it before every pull request.
 
 ## Data boundary
 
