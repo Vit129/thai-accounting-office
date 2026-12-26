@@ -9,7 +9,7 @@
 - New skill: end the file with the `## Learn and remember (every job)` block, like every other skill.
 - Release a new version: promote the lessons used on every job into `SKILL.md`, bump the skill version and the plugin version, then build.
   Users remove the old plugin and upload the new one (data in `Accountant/` is kept).
-- Before publishing, `make start` runs the unit suite and package build. CI runs the unit command and build script on pull requests and pushes to `main`.
+- Before publishing, `make start` runs the unit suite and package build. There is no CI: run it on your machine before every pull request.
 - Preview the installable package with `make preview`; inspect `dist/`. Install it only into a separate test client when reviewing runtime behavior.
 - This plugin has no local web server. Its preview is the installable package artifact, followed by manual review in a separate client when needed.
 - Never put client or company data into this repo.
