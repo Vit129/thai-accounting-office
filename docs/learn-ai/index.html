@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI สำหรับนักบัญชีมือใหม่</title>
+<meta name="claude:search" content="Thai-language beginner course that teaches accountants with no AI experience to use an AI chat assistant in five short days. Learners build a work order, find a planted mistake, answer a 20-question interview that writes an aboutme.md file, work through one month from expense documents to a management meeting and a first forecast, and pick one or more accounting roles for practice tasks with answer keys. White, emerald and pink page like a carbon-copy office form. Also: AI tutorial, prompt guide, training site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#101411;--soft:#4c5650;--line:#101411;--green:#00a86b;--pink:#ffd6e0;--black:#101411;--red:#b3122f}
+@supports(color:light-dark(#fff,#000)){:root{--bg:light-dark(#fff,#04140d);--ink:light-dark(#101411,#eef5f0);--soft:light-dark(#4c5650,#a9bab0);--line:light-dark(#101411,#3f5a4c)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Anuphan,"Noto Sans Thai",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700}
+h2{font-size:clamp(27px,3.2vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:12px 0;max-width:66ch}
+a{color:inherit;text-underline-offset:4px}
+ul,ol{padding-inline-start:1.3em;margin:12px 0;max-width:66ch}li{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.green{background:var(--green);color:var(--black)}
+.pink{background:var(--pink);color:var(--black)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.small{font-size:15px;color:var(--soft)}.pink .small{color:#2a302c}.green .small{color:#101411}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:2px solid var(--line);padding-inline:max(8px,calc(4vw - 12px))}
+nav a{flex:none;padding:12px;text-decoration:none;font-weight:500;font-size:16px}nav a:hover{text-decoration:underline}
+nav .ok::after{content:" ✓"}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.hero>div{padding:clamp(24px,4vw,56px) clamp(16px,4vw,56px)}
+.go{display:inline-flex;align-items:center;background:var(--black);color:#fff;padding:10px 20px;min-height:48px;text-decoration:none;font-weight:600}
+.slip{display:grid;margin-top:16px;border:2px solid var(--black)}
+.slip button{display:grid;grid-template-columns:28px 92px minmax(0,1fr);gap:8px;align-items:center;text-align:start;background:none;border:0;border-bottom:1px solid var(--black);padding:8px 12px;font-size:16px;line-height:1.45}
+.slip button:last-child{border:0}
+.slip i{width:22px;height:22px;border:2px solid var(--black);display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1}
+.slip [aria-pressed=true] i{background:var(--black);color:#fff}
+.slip [aria-pressed=true] i::after{content:"✓"}
+.slip [aria-pressed=false] span{opacity:.62}
+.slip b{font-weight:600}
+.reply{background:#fff;color:var(--black);padding:16px;margin-top:14px;min-height:236px}
+.reply p{margin:6px 0}.reply .why{border-top:1px solid #bbb;padding-top:8px;margin-top:12px;font-size:15px}
+.alert{color:var(--red);font-weight:600}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reply th,.reply td{border-color:#bbb;padding-block:5px}
+.prompt{border:2px solid var(--line);margin:16px 0}
+.prompt header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.copy{background:var(--black);color:#fff;border:1px solid var(--line);padding:6px 16px;font-size:16px;font-weight:500}
+pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Anuphan,"Noto Sans Thai",Thonburi,Tahoma,sans-serif}
+.on-pink .prompt,.pink .prompt,.green .prompt{background:#fff;border-color:var(--black);color:var(--black)}
+details{border-block:2px solid var(--line);margin:16px 0}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.pink details{border-color:var(--black)}
+.done{display:inline-flex;gap:12px;align-items:center;margin-top:20px;padding:10px 18px 10px 14px;border:2px solid currentColor;font-weight:600;cursor:pointer;min-height:48px}
+.done input{width:22px;height:22px;accent-color:#007a4e;flex:none}
+.entry{display:grid;border:2px solid var(--black);background:#fff;color:var(--black);margin-top:16px}
+.entry>*{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;padding:10px 12px;border:0;border-bottom:1px solid #bbb;background:none;text-align:start;font-size:16px;align-items:center;min-height:44px}
+.entry>:last-child{border:0}.entry button:hover{background:#f1f1ee}.entry .hit{background:var(--green)}.entry .near{background:var(--pink)}
+.entry .head,.entry .sum{font-weight:600}.cr{padding-inline-start:1.4em}
+#verdict{min-height:84px;margin-top:14px;font-weight:500}
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px;margin-top:12px}
+.lib .prompt{margin-bottom:6px}.lib p{margin-top:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:20px}
+footer{border-top:2px solid var(--line)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:88px minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l)}}
+@media(max-width:900px){.hero,.two,.lib,.rules{grid-template-columns:minmax(0,1fr)}.rules{gap:16px}}
+@media(max-width:480px){.slip button{grid-template-columns:28px minmax(0,1fr)}.slip button span{grid-column:2}.entry>*{grid-template-columns:minmax(0,1fr) 62px 62px;font-size:15px;padding-inline:8px}}
+.iv{background:#fff;color:var(--black);border:2px solid var(--black);padding:16px}
+.iv label{display:block;font-weight:600;font-size:20px;line-height:1.35;margin:4px 0}.iv .small{margin:4px 0 10px}
+.iv textarea{width:100%;min-height:104px;font:inherit;padding:10px;border:2px solid var(--black);background:#fff;color:var(--black);resize:vertical}
+.chips,.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button,.pick button{border:1px solid currentColor;background:none;padding:6px 12px;font-size:16px}
+.acts button{border:2px solid var(--black);background:#fff;padding:6px 16px;font-weight:600}.acts .main{background:var(--black);color:#fff}
+.acts button:disabled{opacity:.4;cursor:default}
+.bar{height:8px;background:#ddd;margin:8px 0 14px}.bar div{height:100%;background:#007a4e}
+#about{max-height:560px;overflow-y:auto}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 28px}.pick div div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick [aria-pressed=true]{background:var(--green);color:var(--black);font-weight:600}
+.steps{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:20px 0 28px}
+.steps li{margin:0;background:var(--black);color:#fff;padding:12px;line-height:1.4}.steps .out{background:none;color:inherit;outline:2px dashed var(--black);outline-offset:-2px}.steps b,.steps span{display:block}.steps span{font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:flex;justify-content:space-between;gap:12px}}
+#flist{margin-bottom:28px}#flist article{border-top:2px solid var(--black);padding-block:24px}
+#rlist article{border-top:2px solid var(--line);padding-block:24px;scroll-margin-top:60px}#rlist article[hidden]{display:none}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-align:start}
+@media(max-width:900px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="บทเรียน">
+<a href="#start">เริ่ม</a><a href="#day1" data-d="1">วันที่ 1</a><a href="#day2" data-d="2">วันที่ 2</a><a href="#day3" data-d="3">วันที่ 3</a><a href="#flow">ส่งสำนักงานบัญชี</a><a href="#roles">เลือกสายงาน</a><a href="#day4" data-d="4">วันที่ 4</a><a href="#day5" data-d="5">วันที่ 5</a><a href="#prompts">คำสั่งพร้อมใช้</a><a href="#safe">ข้อมูลที่ห้ามใส่</a>
+</nav>
+<main>
+<section class="hero" id="start">
+<div class="green">
+<h1>นักบัญชีเริ่มใช้ AI ให้เป็นใน 5 วัน</h1>
+<p>คิดว่า AI คือผู้ช่วยใหม่ที่พิมพ์เร็วมาก แต่ไม่รู้จักกิจการของคุณ คุณสั่งงานให้ชัด แล้วตรวจงานก่อนใช้ ซึ่งการตรวจคือสิ่งที่คุณเก่งอยู่แล้ว</p>
+<p>วันละประมาณ 20 นาที เรียนจากงานบัญชีจริง ไม่มีศัพท์คอมพิวเตอร์ให้ท่อง</p>
+<p><a class="go" href="#day1">เริ่มงานแรก</a></p>
+<p class="small">มีเวลาแค่ครั้งเดียว ทำวันที่ 1 กับ 2 ก่อน สองวันนี้ให้ทักษะหลักคือสั่งงานและจับผิด ถ้าเคยสอบบัญชีหรือทำบัญชีครบวงจรมาแล้ว ทำวันที่ 3 แล้วไปที่<a href="#flow">งานจริงตั้งแต่ส่งเอกสารถึงเข้าประชุม</a>ได้เลย</p>
+</div>
+<div class="pink">
+<h2>ใบสั่งงาน 5 ช่อง</h2>
+<p>กดเพิ่มทีละช่อง แล้วดูว่าคำตอบของ AI เปลี่ยนอย่างไร</p>
+<div class="slip" id="slip">
+<button aria-pressed="true" data-k="job"><i></i><b>งาน</b><span>สรุปลูกหนี้ค้างชำระให้หน่อย</span></button>
+<button aria-pressed="false" data-k="data"><i></i><b>ข้อมูล</b><span>ก 45,000 เกินกำหนด 12 วัน, ค 12,000 เกิน 65 วัน, ข 30,000 เกิน 47 วัน</span></button>
+<button aria-pressed="false" data-k="rule"><i></i><b>เงื่อนไข</b><span>เกินกำหนดมากกว่า 30 วัน ถือว่าต้องติดตาม</span></button>
+<button aria-pressed="false" data-k="form"><i></i><b>รูปแบบ</b><span>ทำเป็นตาราง เรียงยอดมากไปน้อย</span></button>
+<button aria-pressed="false" data-k="check"><i></i><b>วิธีตรวจ</b><span>ยอดรวมต้องเท่าบัญชีคุม 87,500 ถ้าไม่เท่าให้บอก ห้ามปรับเอง</span></button>
+</div>
+<div class="reply" id="reply" aria-live="polite"></div>
+<p class="small">คำตอบจำลองเพื่อการสอน หน้านี้ไม่ได้ต่อกับ AI จริง ตัวเลขเป็นตัวอย่าง</p>
+</div>
+</section>
+
+<section class="band">
+<h2>ศัพท์ AI ที่เจอบ่อย เทียบกับงานที่คุณรู้จัก</h2>
+<table>
+<thead><tr><th>คำที่จะได้ยิน</th><th>เทียบกับงานบัญชี</th></tr></thead>
+<tbody>
+<tr><td><b>Prompt</b></td><td>ใบสั่งงานที่คุณพิมพ์ให้ AI</td></tr>
+<tr><td><b>Context</b></td><td>แฟ้มข้อมูลกิจการที่ส่งให้ผู้ช่วยอ่านก่อนเริ่มงาน</td></tr>
+<tr><td><b>Hallucination</b></td><td>การลงรายการโดยไม่มีเอกสารประกอบ คือ AI แต่งคำตอบขึ้นมาเองอย่างมั่นใจ</td></tr>
+<tr><td><b>Skill</b></td><td>คู่มือปฏิบัติงาน เขียนครั้งเดียวแล้วให้ทำตามทุกงวด</td></tr>
+</tbody></table>
+</section>
+
+<section class="band pink" id="day1">
+<div class="two">
+<div>
+<h2>วันที่ 1: ให้ AI ช่วยกระทบยอดธนาคาร</h2>
+<ol>
+<li>เปิด <a href="https://claude.ai">claude.ai</a> แล้วสมัครหรือเข้าสู่ระบบ (ใช้ ChatGPT หรือ Gemini ก็ทำแบบฝึกนี้ได้)</li>
+<li>กด "คัดลอก" ที่ใบสั่งงาน แล้ววางในช่องแชท กดส่ง</li>
+<li>ลองหาคำตอบเองคร่าว ๆ ก่อน แล้วเทียบกับที่ AI ตอบ</li>
+<li>เปิดเฉลยด้านล่างเพื่อตรวจ AI</li>
+</ol>
+<h3>ตอบมาแล้วไม่เข้าใจ ให้ถามต่อในแชทเดิม</h3>
+<ul>
+<li>"อธิบายข้อ 2 ใหม่ แบบสอนเด็กฝึกงานบัญชีวันแรก"</li>
+<li>"แสดงวิธีคิดทีละบรรทัด ว่าตัวเลขนี้มาจากรายการไหน"</li>
+<li>"ฉันไม่แน่ใจว่าต้องถามอะไร ช่วยถามฉันกลับทีละข้อ"</li>
+</ul>
+<details><summary>ดูเฉลย</summary>
+<p>ผลต่างมี 3 รายการ</p>
+<ul>
+<li>ค่าไฟ สมุดบัญชีลง 2,450 แต่ธนาคารตัด 2,540 ต่าง 90 (เลขสลับหลัก) ต้องเทียบใบแจ้งหนี้ว่ายอดไหนถูก</li>
+<li>ค่าธรรมเนียม 30 ยังไม่ได้ลงบัญชี</li>
+<li>เช็คเลขที่ 1021 จำนวน 6,000 ยังไม่ขึ้นเงิน</li>
+</ul>
+<p>ถ้าใบแจ้งหนี้ค่าไฟคือ 2,540 ยอดที่ถูกต้องเท่ากันทั้งสองฝั่งคือ <b>46,930</b><br>ธนาคาร 52,930 − 6,000 และสมุดบัญชี 47,050 − 90 − 30</p>
+</details>
+<label class="done"><input type="checkbox" id="d1"> ได้ผลต่างครบ 3 รายการแล้ว</label>
+</div>
+<div class="prompt"><header>ใบสั่งงานฝึก <button class="copy">คัดลอก</button></header>
+<pre>งาน: ช่วยกระทบยอดเงินฝากธนาคาร หาว่ายอดต่างกันเพราะรายการไหน
+
+ข้อมูล: (ข้อมูลสมมติ)
+สมุดบัญชีของกิจการ
+- 1 มิ.ย. ยอดยกมา 50,000
+- 3 มิ.ย. รับชำระลูกค้า ก 12,000
+- 5 มิ.ย. จ่ายค่าเช่า 15,000
+- 12 มิ.ย. จ่ายค่าไฟ 2,450
+- 20 มิ.ย. รับชำระลูกค้า ข 8,500
+- 28 มิ.ย. จ่ายเช็คเลขที่ 1021 จำนวน 6,000
+- ยอดคงเหลือ 47,050
+
+รายการเดินบัญชีธนาคาร
+- 1 มิ.ย. ยอดยกมา 50,000
+- 3 มิ.ย. เงินเข้า 12,000
+- 5 มิ.ย. เงินออก 15,000
+- 12 มิ.ย. เงินออก 2,540
+- 20 มิ.ย. เงินเข้า 8,500
+- 30 มิ.ย. ค่าธรรมเนียม 30
+- ยอดคงเหลือ 52,930
+
+เงื่อนไข: ใช้เฉพาะข้อมูลข้างบน ถ้าต้องดูเอกสารเพิ่มให้บอกว่าเอกสารอะไร ห้ามเดา
+
+รูปแบบ: ตารางผลต่าง มีช่อง รายการ / จำนวนเงิน / สาเหตุ / สิ่งที่ต้องทำต่อ
+
+วิธีตรวจ: แสดงงบกระทบยอดให้ยอดที่ถูกต้องของสองฝั่งเท่ากัน ถ้าไม่เท่าให้บอกตรง ๆ</pre></div>
+</div>
+</section>
+
+<section class="band" id="day2">
+<div class="two">
+<div>
+<h2>วันที่ 2: จับผิด AI ให้ได้</h2>
+<p>AI ตอบผิดด้วยน้ำเสียงมั่นใจเท่ากับตอนตอบถูก จึงต้องตรวจทุกครั้งเหมือนงานของผู้ช่วยใหม่</p>
+<h3>โจทย์</h3>
+<p>จ่ายค่าบริการ 10,000 บาท VAT 7% เป็นเงิน 700 บาท หัก ณ ที่จ่าย 3% AI ลงบัญชีให้ตามนี้ ยอดเดบิตเท่ากับเครดิต แต่มีจุดผิด <b>กดบรรทัดที่เป็นต้นเหตุ</b></p>
+<div class="entry" id="entry">
+<div class="head"><span>รายการ</span><span class="num">เดบิต</span><span class="num">เครดิต</span></div>
+<button data-a="exp"><span>ค่าบริการ</span><span class="num">10,000</span><span></span></button>
+<button data-a="vat"><span>ภาษีซื้อ</span><span class="num">700</span><span></span></button>
+<button data-a="wht"><span class="cr">ภาษีหัก ณ ที่จ่ายค้างจ่าย</span><span></span><span class="num">321</span></button>
+<button data-a="bank"><span class="cr">เงินฝากธนาคาร</span><span></span><span class="num">10,379</span></button>
+<div class="sum"><span>รวม</span><span class="num">10,700</span><span class="num">10,700</span></div>
+</div>
+<p id="verdict" aria-live="polite"></p>
+</div>
+<div>
+<h3>ตรวจ 4 จุดนี้ก่อนใช้ทุกงาน</h3>
+<table><tbody>
+<tr><th>ที่มา</th><td>ตัวเลขทุกตัวชี้กลับไปที่เอกสารได้ไหม สุ่มตรวจอย่างน้อย 3 รายการ</td></tr>
+<tr><th>ยอดรวม</th><td>บวกใหม่ใน Excel และเทียบกับยอดคุม อย่าเชื่อยอดที่ AI พิมพ์มา</td></tr>
+<tr><th>ฐานคำนวณ</th><td>ภาษีคิดจากฐานไหน ก่อนหรือหลัง VAT</td></tr>
+<tr><th>กฎหมาย</th><td>อัตรา มาตรา และกำหนดยื่น ต้องเปิดดูที่กรมสรรพากรเอง AI อาจจำของเก่า</td></tr>
+</tbody></table>
+<div class="prompt"><header>ให้ AI ตรวจงานตัวเองก่อนหนึ่งรอบ <button class="copy">คัดลอก</button></header>
+<pre>ตรวจคำตอบเมื่อกี้อีกครั้งแบบผู้สอบบัญชี
+1. ตัวเลขแต่ละตัวมาจากข้อมูลบรรทัดไหนที่ฉันให้
+2. คำนวณใหม่ทุกยอดและแสดงสูตร
+3. บอกว่าจุดไหนเป็นข้อเท็จจริง จุดไหนเป็นการสันนิษฐานของคุณ
+4. จุดไหนที่ฉันต้องเปิดเอกสารหรือกฎหมายตรวจเอง</pre></div>
+<p class="small">รอบนี้ช่วยลดข้อผิดพลาด แต่ไม่แทนการตรวจของคุณ</p>
+<label class="done"><input type="checkbox" id="d2"> หาจุดผิดเจอและรู้ 4 จุดตรวจแล้ว</label>
+</div>
+</div>
+</section>
+
+<section class="band green" id="day3">
+<h2>วันที่ 3: ทำ aboutme.md ให้ AI รู้จักคุณ</h2>
+<p>ถามว่า "AI ช่วยอะไรฉันได้บ้าง" จะได้คำตอบกว้าง ๆ เพราะมันไม่รู้จักคุณ ตอบสัมภาษณ์ 20 ข้อนี้ด้วยภาษาพูด แล้วจะได้ไฟล์ <b>aboutme.md</b> ไว้แนบทุกครั้งที่เริ่มงาน ข้อไหนไม่อยากตอบ กดข้ามได้</p>
+<div class="two">
+<div>
+<div class="iv">
+<div id="ivcount" class="small"></div><div class="bar"><div id="ivbar"></div></div>
+<label for="ivans" id="ivq"></label><p class="small" id="ivhint"></p>
+<textarea id="ivans"></textarea>
+<div class="chips" id="ivchips"></div>
+<p class="alert" id="ivwarn" role="alert"></p>
+<div class="acts"><button id="ivback">ย้อนกลับ</button><button id="ivnext" class="main">ข้อต่อไป</button><button id="ivclear">ล้างคำตอบทั้งหมด</button></div>
+</div>
+<p class="small">คำตอบเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าใช้เครื่องร่วมกับคนอื่น ให้กดล้างเมื่อคัดลอกเสร็จ</p>
+<h3>ได้ไฟล์แล้วทำอะไรต่อ</h3>
+<ol>
+<li>กดคัดลอก แล้ววางใน Notepad บันทึกชื่อ <b>aboutme.md</b> (บน Mac ใช้ TextEdit แล้วเลือก Format → Make Plain Text ก่อนบันทึก)</li>
+<li>เปิดแชทใหม่ แนบไฟล์ แล้วถามว่า "อ่าน aboutme.md แล้วเลือก 3 งานที่ AI ช่วยฉันประหยัดเวลาได้มากที่สุด"</li>
+<li>งานหรือเป้าหมายเปลี่ยนเมื่อไร กลับมาแก้ไฟล์ ใช้กับ AI ตัวไหนก็ได้</li>
+</ol>
+<label class="done"><input type="checkbox" id="d3"> มีไฟล์ aboutme.md แล้ว</label>
+</div>
+<div>
+<div class="prompt"><header>aboutme.md <button class="copy">คัดลอก</button></header><pre id="about" tabindex="0"></pre></div>
+<div class="prompt"><header>ให้ AI สัมภาษณ์ต่อให้ลึกขึ้น <button class="copy">คัดลอก</button></header>
+<pre>อ่าน aboutme.md ที่แนบ แล้วสัมภาษณ์ฉันต่อเพื่อให้ไฟล์นี้ใช้งานได้ดีขึ้น
+- ถามทีละข้อ รอฉันตอบก่อน รวมไม่เกิน 10 ข้อ
+- เริ่มจากข้อที่เขียนว่า "ยังไม่ระบุ" และข้อที่ตอบกว้างเกินไป
+- ห้ามถามชื่อลูกค้า เลขบัตรประชาชน เลขบัญชีธนาคาร รหัสผ่าน หรือเงินเดือน
+เมื่อครบ เขียน aboutme.md ฉบับใหม่ทั้งไฟล์ หัวข้อเดิม ไม่เกิน 40 บรรทัด ข้อที่ฉันไม่ได้ตอบให้คง "ยังไม่ระบุ" ห้ามเดา</pre></div>
+</div>
+</div>
+</section>
+
+<section class="band pink" id="flow">
+<h2>งานจริงหนึ่งรอบ: ส่งเอกสารให้สำนักงานบัญชี จนถึงเข้าที่ประชุม</h2>
+<p>สำหรับคนที่ให้สำนักงานบัญชีข้างนอกบันทึกบัญชี ส่งภาษี และปิดงบ โจทย์ทั้ง 4 ข้อเป็นกิจการสมมติเดียวกัน ตัวเลขส่งต่อกัน จึงควรทำตามลำดับ</p>
+<ol class="steps">
+<li><b>รวบรวมเอกสาร</b><span>คุณ</span></li>
+<li class="out"><b>บันทึก ส่งภาษี ปิดงบ</b><span>สำนักงานบัญชี</span></li>
+<li><b>ตรวจงบที่ได้กลับมา</b><span>คุณ</span></li>
+<li><b>Analysis เข้าที่ประชุม</b><span>คุณ</span></li>
+<li><b>Forecast และ Budget</b><span>คุณ</span></li>
+</ol>
+<div id="flist"></div>
+<h3>เพิ่งเริ่มทำ Budget กับ Forecast ให้ AI เป็นครูก่อน</h3>
+<div class="two">
+<table><tbody>
+<tr><th>Budget</th><td>แผนที่ตกลงกันไว้ล่วงหน้า ใช้เป็นเป้าเทียบทั้งปี</td></tr>
+<tr><th>Forecast</th><td>คาดการณ์ล่าสุดจากข้อมูลตอนนี้ ปรับได้ทุกเดือน</td></tr>
+<tr><th>Driver</th><td>ตัวแปรที่ทำให้ตัวเลขขยับ เช่น ยอดขาย หรือ % ต้นทุน</td></tr>
+<tr><th>Scenario</th><td>ลองเปลี่ยน driver เพื่อดูกรณีดีและกรณีแย่</td></tr>
+</tbody></table>
+<div class="prompt"><header>ให้ AI สอนทำ Budget ครั้งแรก <button class="copy">คัดลอก</button></header>
+<pre>ฉันทำบัญชีครบวงจรเป็น แต่เพิ่งเริ่มทำ budget และ forecast ช่วยสอนฉันจากงานจริง
+- ไม่ต้องอธิบายบัญชีพื้นฐาน เทียบกับการปิดงบหรือการตรวจสอบได้เลย
+- เริ่มจากถามฉันทีละข้อ ไม่เกิน 8 ข้อ เพื่อหา driver ของรายได้และค่าใช้จ่าย
+- ทุกสมมติฐานบอกว่ามาจากข้อมูลจริง จากคนในทีม หรือเป็นการประมาณ
+- ก่อนคำนวณ ให้ฉันยืนยันตารางสมมติฐานก่อน ห้ามเดาตัวเลขแทน
+- จบแต่ละขั้น ให้ฉันลองทำเองหนึ่งบรรทัด แล้วตรวจให้</pre></div>
+</div>
+</section>
+
+<section class="band" id="roles">
+<h2>ฝึกเพิ่มตามสายงาน</h2>
+<p>เลือกได้หลายตำแหน่ง กดซ้ำเพื่อเอาออก แต่ละตำแหน่งมีใบสั่งงานพร้อมข้อมูลสมมติและเฉลย ทำของตัวเองก่อน แล้วค่อยใช้ข้อมูลจริงในวันที่ 4</p>
+<div class="pick" id="pick"></div>
+<p id="rcount" aria-live="polite"></p>
+<div id="rlist"></div>
+<h3>สายเฉพาะทางอื่น เริ่มจากโจทย์ไหนดี</h3>
+<table class="stack"><thead><tr><th>สาย</th><th>ทำอะไร</th><th>เริ่มจากโจทย์</th></tr></thead><tbody id="spec"></tbody></table>
+</section>
+
+<section class="band pink" id="day4">
+<div class="two">
+<div>
+<h2>วันที่ 4: ใช้กับงานจริงหนึ่งงาน</h2>
+<p>เริ่มจากขั้นใดขั้นหนึ่งใน<a href="#flow">งานจริงหนึ่งรอบ</a> หรือ<a href="#roles">สายงานของคุณ</a> เลือกงานเล็กที่ทำซ้ำทุกเดือน และคุณรู้คำตอบที่ถูกอยู่แล้ว เช่น งวดก่อนที่ปิดไปแล้ว จะได้เทียบผลได้ทันที</p>
+<ul>
+<li><b>เหมาะ:</b> จัดหมวดค่าใช้จ่าย หาผลต่างสองตาราง ร่างอีเมลทวงเอกสาร อธิบายยอดที่เปลี่ยนจากเดือนก่อน</li>
+<li><b>ยังไม่ควรเริ่ม:</b> ยื่นภาษี ปิดงบทั้งปี เรื่องที่ตีความกฎหมายได้หลายทาง</li>
+</ul>
+<p>ก่อนวางข้อมูล ให้เปลี่ยนชื่อจริงเป็น "ลูกค้า ก" และลบเลขประจำตัวออก <a href="#safe">ดูรายการข้อมูลที่ห้ามใส่</a></p>
+<label class="done"><input type="checkbox" id="d4"> ทำงานจริงหนึ่งงานและเทียบผลแล้ว</label>
+</div>
+<div class="prompt"><header>ใบสั่งงานเปล่า <button class="copy">คัดลอก</button></header>
+<pre>อ่าน aboutme.md ที่แนบก่อน แล้วทำงานนี้
+
+งาน: (ทำอะไร ให้ใครใช้)
+
+ข้อมูล: (วางตารางหรือแนบไฟล์ บอกงวดและหน่วยเงิน)
+
+เงื่อนไข: (กติกาของที่นี่) ใช้เฉพาะข้อมูลที่ให้ ถ้าขาดอะไรให้ถามฉันก่อนเริ่ม ห้ามเดา
+
+รูปแบบ: (ตารางมีช่องอะไรบ้าง ยาวแค่ไหน)
+
+วิธีตรวจ: (ยอดรวมต้องเท่ากับอะไร) ถ้าไม่ตรงให้บอกผลต่าง ห้ามปรับเอง</pre></div>
+</div>
+</section>
+
+<section class="band green" id="day5">
+<div class="two">
+<div>
+<h2>วันที่ 5: สอนครั้งเดียว ใช้ทุกงวด</h2>
+<p>งานรอบแรกมักไม่ถูกใจทันที ให้แก้ในแชทเดิมจนใช้ได้ แล้วสั่งให้สรุปสิ่งที่แก้เป็นคู่มือ ถ้าจบแค่ได้งาน เดือนหน้าคุณจะต้องแก้เรื่องเดิมอีก</p>
+<ol>
+<li>บอกจุดที่ผิดให้ชัด เช่น "ค่าขนส่งขาเข้าของที่นี่รวมในต้นทุนสินค้า ไม่ใช่ค่าใช้จ่ายขาย"</li>
+<li>เมื่องานใช้ได้แล้ว วางคำสั่งสรุปคู่มือ</li>
+<li>เก็บเป็นไฟล์แยกตามงาน เช่น <b>คู่มือ-กระทบยอดธนาคาร.txt</b></li>
+<li>งวดหน้า เปิดแชทใหม่ แนบ aboutme.md คู่มือ และข้อมูลงวดใหม่</li>
+<li>แก้อะไรเพิ่ม ให้ปรับคู่มือทุกครั้ง</li>
+</ol>
+<p>คู่มือหรือ prompt ของคนอื่นใช้เป็นจุดเริ่มได้ แต่ต้องปรับให้ตรงกับกติกาของกิจการคุณ</p>
+<label class="done"><input type="checkbox" id="d5"> ใช้คู่มือทำข้อมูลอีกงวดได้แล้ว</label>
+</div>
+<div class="prompt"><header>คำสั่งสรุปเป็นคู่มือ <button class="copy">คัดลอก</button></header>
+<pre>งานนี้ใช้ได้แล้ว ช่วยเขียนคู่มือสำหรับทำงานนี้ซ้ำในงวดหน้า
+
+ให้มี
+- ข้อมูลที่ต้องเตรียม
+- ขั้นตอนตามลำดับ
+- ทุกอย่างที่ฉันสั่งแก้ในแชทนี้ เขียนเป็นกติกา
+- วิธีตรวจก่อนส่ง
+- จุดที่ต้องหยุดถามฉัน
+
+เขียนเป็นข้อความธรรมดา ไม่ใส่ตัวเลขหรือชื่อของงวดนี้ เพื่อให้ใช้กับงวดอื่นได้</pre></div>
+</div>
+</section>
+
+<section class="band" id="prompts">
+<h2>คำสั่งพร้อมใช้สำหรับงานบัญชี</h2>
+<p>คัดลอก เติมข้อมูลของคุณ แล้วตรวจจุดที่เขียนไว้ใต้แต่ละใบ</p>
+<div class="lib">
+<div><div class="prompt"><header>จัดหมวดค่าใช้จ่าย <button class="copy">คัดลอก</button></header>
+<pre>จัดรายการค่าใช้จ่ายต่อไปนี้เข้าผังบัญชีที่ให้ ทำตาราง: วันที่ / รายการ / จำนวนเงิน / บัญชี / เหตุผลสั้น ๆ รายการที่ไม่แน่ใจให้ใส่ "รอตรวจ" ห้ามสร้างบัญชีใหม่ จำนวนรายการและยอดรวมต้องเท่ากับต้นฉบับ
+ผังบัญชี:
+รายการ:</pre></div><p class="small">ตรวจเอง: ทุกบรรทัด "รอตรวจ" และรายการที่อาจเป็นสินทรัพย์</p></div>
+<div><div class="prompt"><header>ตรวจความครบของใบกำกับภาษี <button class="copy">คัดลอก</button></header>
+<pre>ตรวจใบกำกับภาษีที่แนบว่ามีรายการครบตามมาตรา 86/4 แห่งประมวลรัษฎากรไหม ทำตาราง: รายการที่ต้องมี / พบในเอกสารว่าอย่างไร / ครบหรือไม่ ตัวอักษรที่อ่านไม่ชัดให้เขียนว่า "อ่านไม่ชัด" ห้ามเดา</pre></div><p class="small">ตรวจเอง: เลขประจำตัวผู้เสียภาษี ชื่อที่อยู่ และวันที่ เทียบกับต้นฉบับ</p></div>
+<div><div class="prompt"><header>อธิบายยอดที่เปลี่ยนจากเดือนก่อน <button class="copy">คัดลอก</button></header>
+<pre>เทียบงบสองเดือนที่ให้ เลือกบัญชีที่เปลี่ยนเกิน 10% และเกิน 5,000 บาท ทำตาราง: บัญชี / เดือนก่อน / เดือนนี้ / ผลต่าง / % แล้วเขียนคำถามที่ฉันควรไปถามฝ่ายที่เกี่ยวข้อง ห้ามสรุปสาเหตุเองถ้าไม่มีข้อมูลยืนยัน
+ข้อมูล:</pre></div><p class="small">ตรวจเอง: สาเหตุจริงจากเอกสาร เกณฑ์ 10% และ 5,000 ปรับตามกิจการ</p></div>
+<div><div class="prompt"><header>เขียนสูตร Excel <button class="copy">คัดลอก</button></header>
+<pre>ช่วยเขียนสูตร Excel ตารางของฉันมีคอลัมน์ A วันที่ครบกำหนด, B ลูกค้า, C ยอดค้าง ต้องการคอลัมน์ D บอกช่วงอายุหนี้: ยังไม่ครบกำหนด / 1-30 / 31-60 / 61-90 / เกิน 90 วัน โดยนับถึงวันที่ในช่อง G1 อธิบายวิธีวางสูตร และให้ตัวอย่างทดสอบทุกช่วง รวมวันที่ตรงขอบพอดี</pre></div><p class="small">ตรวจเอง: ทดสอบกับรายการที่รู้คำตอบ โดยเฉพาะวันที่ 30, 60 และ 90</p></div>
+<div><div class="prompt"><header>ร่างอีเมลติดตามหนี้ <button class="copy">คัดลอก</button></header>
+<pre>ร่างอีเมลติดตามหนี้ที่เกินกำหนด น้ำเสียงสุภาพแต่ชัดเจน ไม่เกิน 8 บรรทัด เว้นช่องว่างให้ฉันเติมชื่อลูกค้า เลขที่ใบแจ้งหนี้ ยอดเงิน และวันที่ขอให้ชำระ ห้ามขู่เรื่องกฎหมายหรือเสนอส่วนลด ทำ 2 แบบ: เตือนครั้งแรก และเตือนครั้งที่สอง</pre></div><p class="small">ตรวจเอง: ลูกค้าจ่ายแล้วหรือยัง และยอดล่าสุดก่อนส่ง</p></div>
+<div><div class="prompt"><header>สรุปประกาศหรือกฎหมายภาษี <button class="copy">คัดลอก</button></header>
+<pre>สรุปประกาศที่แนบสำหรับนักบัญชี: ใครได้รับผล / เริ่มใช้เมื่อไร / ต้องทำอะไร / กำหนดเวลา แต่ละข้ออ้างหน้าและข้อในเอกสาร ใช้เฉพาะเอกสารที่แนบ ห้ามเติมจากความจำ ส่วนที่ตีความได้หลายทางให้แยกออกมา</pre></div><p class="small">ตรวจเอง: เปิดข้อที่อ้าง และดูว่ามีฉบับใหม่กว่าที่กรมสรรพากรไหม</p></div>
+</div>
+</section>
+
+<section class="band green" id="safe">
+<h2>ข้อมูลที่ห้ามใส่ และเรื่องที่คุณต้องตัดสินใจเอง</h2>
+<div class="rules">
+<div><h3>ห้ามใส่ในแชท</h3><ul><li>รหัสผ่านและรหัส OTP</li><li>เลขบัตรประชาชน</li><li>เลขบัญชีธนาคาร</li><li>เงินเดือนรายคน</li></ul></div>
+<div><h3>ใส่ได้เมื่อจัดการก่อน</h3><ul><li>ชื่อลูกค้าและผู้ขาย: เปลี่ยนเป็น ก ข ค</li><li>งบและรายการจริง: ถามนโยบายของที่ทำงาน หรือข้อตกลงกับลูกค้าก่อน</li><li>ไฟล์แนบ: เปิดดูทุกชีท รวมชีทที่ซ่อน</li></ul></div>
+<div><h3>AI เตรียมให้ แต่คุณเป็นคนกด</h3><ul><li>ยื่นภาษี ประกันสังคม และงบการเงิน</li><li>จ่ายเงินหรืออนุมัติจ่าย</li><li>ส่งเอกสารออกนอกกิจการ</li><li>แก้งวดที่ปิดแล้ว</li></ul></div>
+</div>
+</section>
+
+<section class="band">
+<h2>ผ่าน 5 วันแล้ว ไปต่อที่ผู้ช่วยบัญชีสำเร็จรูป</h2>
+<p>Thai Accounting Office คือ plugin ของ Claude ที่มีคู่มืองานบัญชีและภาษีไทยมาให้แล้ว และจำกติกาของกิจการไว้ในโฟลเดอร์ของคุณ สิ่งที่ฝึกมาใช้ต่อได้ทันที คือสั่งงาน ตรวจ แล้วสอนให้จำ</p>
+<ol><li>ดาวน์โหลดไฟล์ zip จาก <a href="https://github.com/Vit129/thai-accounting-office/releases/latest">หน้า Releases</a></li><li>ใน Claude Desktop ไปที่ Customize → Plugins → Add → Upload plugin</li><li>เปิดแชทในโฟลเดอร์งาน แล้วพิมพ์ <b>เริ่มงาน</b></li></ol>
+</section>
+</main>
+<footer class="band">
+<p class="small">แนวคิดเรื่องให้ AI สัมภาษณ์ การถามต่อ การเก็บแฟ้มข้อมูล การสอนให้จำ และการปรับให้เป็นของตัวเอง เรียบเรียงจากวิดีโอ <a href="https://www.youtube.com/watch?v=pd8MkKCR0LU">ถ้าผมต้องเรียน AI ใหม่ในปี 2027</a> ช่อง ลงทุน Diary (14 นาที ช่วงราว 8:46 ถึง 10:04 เป็นโฆษณา ข้ามได้) ส่วนแบบฝึก ใบสั่งงาน จุดตรวจ และแผน 5 วัน เขียนขึ้นใหม่สำหรับงานบัญชี</p>
+<p class="small">อัตราภาษีในแบบฝึกเป็นตัวเลขของโจทย์ ตรวจอัตราปัจจุบันกับกรมสรรพากรก่อนใช้จริง เครื่องหมายว่าเรียนแล้ว คำตอบสัมภาษณ์ และสายงานที่เลือก เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+</footer>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// Work-order demo: the reply is derived from which slip lines are switched on.
+const rows = [['ก', 45000, 12], ['ค', 12000, 65], ['ข', 30000, 47]];
+const baht = n => n.toLocaleString('en-US');
+const total = rows.reduce((s, r) => s + r[1], 0);
+function reply(on) {
+  if (!on.job) return ['<p>ต้องการให้ช่วยเรื่องอะไร</p>', 'ไม่มีงาน AI จึงทำได้แค่ถามกลับ'];
+  if (!on.data) return ['<p>ลูกหนี้ค้างชำระคือลูกค้าที่ยังไม่จ่ายเงินตามกำหนด โดยทั่วไปควรติดตามสม่ำเสมอและแยกตามอายุหนี้</p>' + (on.check ? '<p>ยังไม่มีรายการให้เทียบกับบัญชีคุม</p>' : ''), 'คำตอบกว้างเพราะ AI ไม่มีข้อมูลของคุณ ลองเพิ่มช่อง "ข้อมูล"'];
+  const list = on.form ? [...rows].sort((a, b) => b[1] - a[1]) : rows;
+  const late = r => on.rule && r[2] > 30;
+  let html = on.form
+    ? `<table><thead><tr><th>ลูกค้า</th><th class="num">ยอดค้าง</th><th class="num">เกิน (วัน)</th>${on.rule ? '<th>สถานะ</th>' : ''}</tr></thead><tbody>${list.map(r => `<tr><td>${r[0]}</td><td class="num">${baht(r[1])}</td><td class="num">${r[2]}</td>${on.rule ? `<td>${late(r) ? '<b>ติดตาม</b>' : 'ปกติ'}</td>` : ''}</tr>`).join('')}</tbody></table>`
+    : `<p>มีลูกหนี้ 3 ราย ${list.map(r => `ลูกค้า ${r[0]} ค้าง ${baht(r[1])} บาท เกินกำหนด ${r[2]} วัน`).join(' ')}</p>`;
+  html += `<p>รวม ${baht(total)} บาท${on.rule ? ` ต้องติดตาม ${baht(rows.filter(late).reduce((s, r) => s + r[1], 0))} บาท` : ''}</p>`;
+  if (on.check) html += `<p class="alert">ยอดรวมไม่เท่าบัญชีคุม 87,500 ต่าง ${baht(87500 - total)} บาท ยังไม่ได้ปรับ โปรดตรวจรายการที่ขาด</p>`;
+  const why = !on.check ? (!on.rule ? 'ตัวเลขถูก แต่ยังไม่บอกว่าต้องตามใคร ลองเพิ่ม "เงื่อนไข"' : !on.form ? 'รู้แล้วว่าต้องตามกี่บาท แต่อ่านยาก ลองเพิ่ม "รูปแบบ"' : 'ดูเรียบร้อยแล้ว แต่ยอดครบจริงไหม ลองเพิ่ม "วิธีตรวจ"')
+    : on.rule && on.form ? 'ครบ 5 ช่อง ได้งานที่ใช้ต่อได้ และเจอยอดขาด 500 บาทก่อนส่งหัวหน้า' : 'วิธีตรวจทำให้เจอยอดขาด 500 บาท เพิ่มช่องที่เหลือเพื่อให้ใช้ต่อได้ทันที';
+  return [html, why];
+}
+function draw() {
+  const on = Object.fromEntries($$('#slip button').map(b => [b.dataset.k, b.getAttribute('aria-pressed') === 'true']));
+  const [html, why] = reply(on);
+  $('#reply').innerHTML = `<b>AI ตอบ</b>${html}<p class="why">${why}</p>`;
+}
+$('#slip').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  draw();
+});
+draw();
+
+// Find-the-mistake exercise.
+const verdicts = {
+  wht: ['hit', 'ถูกต้อง AI คิด 3% จาก 10,700 ที่รวม VAT แล้ว ฐานที่ถูกคือ 10,000 จึงต้องหัก 300 และจ่ายธนาคาร 10,400 เดบิตเท่ากับเครดิตไม่ได้แปลว่าถูก'],
+  bank: ['near', 'ใกล้แล้ว ยอดนี้ผิดตามมาจากอีกบรรทัด ลองหาว่าบรรทัดไหนทำให้เงินที่จ่ายผิด'],
+  exp: ['near', 'บรรทัดนี้ถูก ค่าบริการก่อน VAT คือ 10,000 ลองดูว่าบรรทัดอื่นใช้ฐานไหนคำนวณ'],
+  vat: ['near', 'บรรทัดนี้ถูก 7% ของ 10,000 คือ 700 ลองดูบรรทัดอื่นที่คิดเป็นเปอร์เซ็นต์'],
+};
+$('#entry').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  $$('#entry button').forEach(x => x.classList.remove('hit', 'near'));
+  const [cls, text] = verdicts[b.dataset.a];
+  b.classList.add(cls);
+  $('#verdict').textContent = text;
+});
+
+// Copy; if the clipboard is refused, select the text so it can be copied by hand.
+const copyTimers = new WeakMap();
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const pre = b.closest('.prompt').querySelector('pre');
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'คัดลอกแล้ว'; }
+  catch { getSelection().selectAllChildren(pre); b.textContent = 'เลือกไว้แล้ว กด Ctrl/⌘+C'; }
+  clearTimeout(copyTimers.get(b));
+  copyTimers.set(b, setTimeout(() => { b.textContent = 'คัดลอก'; }, 2500));
+});
+
+// Small per-browser store; every feature still works when storage is refused.
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : d; } catch { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// Interview: [id, group, question, hint, label in the file, suggestions]
+const qs = [
+  ['role', 'ฉันคือใคร', 'ทำงานตำแหน่งอะไร มาแล้วกี่ปี', 'เล่าเส้นทางสั้น ๆ ได้ เช่น เริ่มจาก AP แล้วย้ายมาดู GL', 'ตำแหน่งและประสบการณ์', []],
+  ['biz', 'ฉันคือใคร', 'ทำบัญชีให้กิจการแบบไหน', 'บอกประเภทธุรกิจพอ ไม่ต้องใส่ชื่อบริษัท', 'ประเภทกิจการ', ['บริษัทเดียว (in-house)', 'สำนักงานบัญชี หลายลูกค้า', 'ซื้อมาขายไป', 'ผลิต', 'บริการ']],
+  ['duty', 'ฉันคือใคร', 'รับผิดชอบงานส่วนไหน', 'เลือกได้หลายข้อ', 'งานที่รับผิดชอบ', ['AP', 'AR', 'GL', 'ต้นทุน', 'สต็อก', 'สินทรัพย์ถาวร', 'เงินเดือน', 'ภาษี', 'งบรวม', 'FP&A', 'คุมทีม']],
+  ['strong', 'ฉันคือใคร', 'เรื่องไหนที่ถนัด ตรวจเองได้อย่างมั่นใจ', 'AI จะได้ไม่อธิบายเรื่องที่รู้แล้ว', 'ถนัด', []],
+  ['weak', 'ฉันคือใคร', 'เรื่องไหนที่ยังไม่ถนัด อยากให้อธิบายละเอียด', 'เช่น สูตร Excel ภาษีระหว่างประเทศ ภาษาอังกฤษ', 'ยังไม่ถนัด', []],
+  ['routine', 'งานและเครื่องมือ', 'งานประจำวัน ประจำเดือน และประจำปีมีอะไรบ้าง', 'ไล่ตามปฏิทินงานจริง', 'งานประจำ', []],
+  ['pain', 'งานและเครื่องมือ', 'งานไหนกินเวลาหรือน่าเบื่อที่สุด', 'บอกเวลาที่ใช้โดยประมาณ จะเห็นว่างานไหนควรให้ AI ช่วยก่อน', 'งานที่กินเวลาที่สุด', []],
+  ['tools', 'งานและเครื่องมือ', 'ใช้โปรแกรมและไฟล์อะไรทำงาน', '', 'เครื่องมือ', ['Excel', 'Google Sheets', 'Express', 'FlowAccount', 'PEAK', 'SAP', 'อีเมล', 'LINE']],
+  ['rules', 'งานและเครื่องมือ', 'ที่ทำงานมีกติกาอะไรที่คนนอกไม่รู้', 'เช่น รอบปิดงวด วิธีตั้งชื่อไฟล์ เกณฑ์บันทึกเป็นสินทรัพย์', 'กติกาของที่นี่', ['ใช้ปี พ.ศ.', 'ทศนิยม 2 ตำแหน่ง', 'ปิดงวดภายในวันที่ 5']],
+  ['mistake', 'งานและเครื่องมือ', 'เคยผิดเรื่องอะไรบ่อย หรือถูกตีกลับเพราะอะไร', 'จุดเหล่านี้จะกลายเป็นรายการตรวจของ AI', 'จุดที่ต้องระวัง', []],
+  ['stop', 'งานและเครื่องมือ', 'เรื่องไหนที่ AI ต้องหยุดถามก่อนเสมอ', '', 'ต้องถามฉันก่อน', ['ยื่นภาษี', 'จ่ายเงิน', 'ส่งเอกสารออกนอกกิจการ', 'แก้งวดที่ปิดแล้ว', 'กฎหมายที่ตีความได้หลายทาง']],
+  ['goal', 'เป้าหมายตอนนี้', 'ใน 3 เดือนนี้อยากให้งานดีขึ้นเรื่องอะไร รู้ได้อย่างไรว่าดีขึ้น', 'เช่น ปิดงวดจาก 8 วันเหลือ 5 วัน', 'เป้าหมายงาน', []],
+  ['career', 'เป้าหมายตอนนี้', 'อยากเติบโตไปทางไหน', '', 'เป้าหมายอาชีพ', ['สอบ CPA', 'สอบ TA', 'สมุห์บัญชี', 'Controller', 'CFO', 'เปิดสำนักงานบัญชี']],
+  ['learn', 'เป้าหมายตอนนี้', 'กำลังเรียนหรืออยากเรียนอะไรเพิ่ม', 'ไม่จำเป็นต้องเกี่ยวกับบัญชี', 'กำลังเรียน', []],
+  ['style', 'วิธีตอบฉัน', 'อยากให้ AI ตอบแบบไหน', '', 'รูปแบบคำตอบ', ['สั้น ตรงประเด็น', 'เป็นข้อ ๆ', 'เป็นตาราง', 'บอกเหตุผลด้วย', 'บอกที่มาของตัวเลขทุกครั้ง', 'ไม่แน่ใจให้ถาม ห้ามเดา']],
+  ['lang', 'วิธีตอบฉัน', 'ใช้ภาษาอะไร และอธิบายให้คนระดับไหนฟัง', '', 'ภาษาและระดับ', ['ภาษาไทย', 'ศัพท์บัญชีใช้ได้เลย', 'ศัพท์คอมพิวเตอร์ต้องอธิบาย']],
+  ['tone', 'วิธีตอบฉัน', 'อีเมลและรายงานของคุณใช้น้ำเสียงแบบไหน', 'วางประโยคที่เคยเขียนเองได้ โดยลบชื่อคนออก', 'น้ำเสียงเวลาเขียนแทน', ['สุภาพ เป็นทางการ', 'เป็นกันเอง', 'กระชับ']],
+  ['dislike', 'สิ่งที่ไม่ชอบ', 'อะไรที่ทำให้หงุดหงิดเวลามีคนช่วยงาน', '', 'ไม่ชอบ', ['เดาตัวเลข', 'บอกว่าเสร็จทั้งที่ยังไม่เสร็จ', 'ตอบยาวเกินไป', 'แก้เกินที่สั่ง', 'ชมเกินจริง']],
+  ['private', 'สิ่งที่ไม่ชอบ', 'ข้อมูลแบบไหนที่ห้าม AI ถามหรือเก็บ', '', 'ห้ามถามหรือเก็บ', ['ชื่อลูกค้า', 'เลขบัตรประชาชน', 'เลขบัญชีธนาคาร', 'เงินเดือนรายคน', 'รหัสผ่าน']],
+  ['life', 'เรื่องอื่น ๆ', 'นอกจากงาน มีอะไรที่อยากให้ AI รู้', 'เช่น เวลาทำงาน งานอดิเรก ครอบครัว สุขภาพ เท่าที่สบายใจจะบอก', 'เรื่องส่วนตัว', []],
+];
+let iv = load('learn-ai-about', { a: {}, i: 0 });
+if (!iv.a || !qs[iv.i]) iv = { a: {}, i: 0 };
+const answer = id => (iv.a[id] || '').trim();
+function aboutText() {
+  const groups = [...new Set(qs.map(q => q[1]))];
+  return '# เกี่ยวกับฉัน\nอ่านไฟล์นี้ก่อนเริ่มงานทุกครั้ง ข้อที่ "ยังไม่ระบุ" ให้ถาม ห้ามเดา\n\n' + groups.map(g => `## ${g}\n` +
+    qs.filter(q => q[1] === g).map(q => `- ${q[4]}: ${answer(q[0]).replace(/\s*\n\s*/g, ' / ') || 'ยังไม่ระบุ'}`).join('\n')).join('\n\n');
+}
+function saveAnswer() {
+  store('learn-ai-about', iv);
+  $('#about').textContent = aboutText();
+  const done = qs.filter(q => answer(q[0])).length;
+  $('#ivcount').textContent = `ข้อ ${iv.i + 1} จาก ${qs.length} · ${qs[iv.i][1]} · ตอบแล้ว ${done} ข้อ`;
+  $('#ivbar').style.width = done / qs.length * 100 + '%';
+  $('#ivwarn').textContent = /\d(?:[ -]?\d){9,}/.test($('#ivans').value) ? 'มีเลขยาวที่อาจเป็นเลขบัตรประชาชนหรือเลขบัญชี ลบออกก่อนใช้ไฟล์นี้' : '';
+}
+function ask() {
+  const [id, , text, hint, , chips] = qs[iv.i];
+  $('#ivq').textContent = text;
+  $('#ivhint').textContent = hint;
+  $('#ivans').value = iv.a[id] || '';
+  $('#ivchips').innerHTML = chips.map(c => `<button type="button">${c.replace('&', '&amp;')}</button>`).join('');
+  $('#ivback').disabled = iv.i === 0;
+  $('#ivnext').disabled = iv.i === qs.length - 1;
+  saveAnswer();
+}
+const move = d => { iv.i += d; ask(); $('#ivans').focus({ preventScroll: true }); };
+$('#ivans').addEventListener('input', e => { iv.a[qs[iv.i][0]] = e.target.value; saveAnswer(); });
+$('#ivchips').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const id = qs[iv.i][0], parts = answer(id) ? answer(id).split(', ') : [], c = b.textContent;
+  iv.a[id] = (parts.includes(c) ? parts.filter(x => x !== c) : [...parts, c]).join(', ');
+  $('#ivans').value = iv.a[id];
+  saveAnswer();
+});
+$('#ivback').addEventListener('click', () => move(-1));
+$('#ivnext').addEventListener('click', () => move(1));
+// Two taps to clear, because the page cannot open a confirm dialog.
+$('#ivclear').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (b.dataset.sure) { iv = { a: {}, i: 0 }; ask(); }
+  b.dataset.sure = b.dataset.sure ? '' : '1';
+  b.textContent = b.dataset.sure ? 'กดอีกครั้งเพื่อล้าง' : 'ล้างคำตอบทั้งหมด';
+});
+ask();
+
+// One company, one month: each step uses the corrected result of the step before.
+const flow = [
+  { n: 'รวบรวมเอกสารส่งสำนักงานบัญชี', why: 'ส่งครั้งเดียวให้ครบ ลดรอบที่ต้องถามกลับ', help: ['ทำใบสรุปนำส่ง', 'แยกเอกสารที่ยังขาด', 'ร่างข้อความขอเอกสารจากคนในทีม'], stop: 'ค่าใช้จ่ายนี้เป็นของกิจการจริงหรือไม่',
+    job: 'ทำใบสรุปนำส่งค่าใช้จ่ายเดือน มิ.ย. ให้สำนักงานบัญชี และบอกว่าต้องตามเอกสารอะไร', data: '1) ค่าเช่า 30,000 เอกสารครบ\n2) ค่าโฆษณาออนไลน์ 18,000 เอกสารครบ\n3) ค่าไฟ 6,500 เอกสารครบ\n4) ค่าขนส่ง 9,200 ใบเสร็จไม่มีชื่อบริษัท\n5) โน้ตบุ๊ก 32,000 เอกสารครบ\n6) ค่าทำบัญชี 8,000 เอกสารครบ\n7) ค่ารับรอง 4,300 ไม่มีเอกสาร', rule: 'อุปกรณ์ตั้งแต่ 10,000 บาทให้แจ้งสำนักงานบัญชีว่าเป็นสินทรัพย์ ยอดทั้งหมดก่อน VAT', form: 'ตาราง ลำดับ / รายการ / ยอด / สถานะเอกสาร / หมายเหตุถึงสำนักงานบัญชี แล้วต่อด้วยข้อความตามเอกสาร', check: '7 รายการ รวม 108,000',
+    ans: 'พร้อมส่ง 5 รายการ 94,500 ต้องตามเอกสาร 2 รายการ 13,500 (ค่าขนส่งและค่ารับรอง) และโน้ตบุ๊ก 32,000 ต้องระบุว่าเป็นสินทรัพย์ ไม่ใช่ค่าใช้จ่าย' },
+  { n: 'ตรวจงบที่ได้กลับมา', why: 'เทียบกับสิ่งที่ส่งไป ก่อนเอาตัวเลขไปใช้ต่อ', help: ['เทียบงบกับใบนำส่งทีละรายการ', 'คำนวณกำไรหลังแก้', 'ร่างอีเมลถามสำนักงานบัญชี'], stop: 'ขอให้แก้งบหรือยื่นภาษีเพิ่มเติม ต้องคุยกับสำนักงานบัญชีก่อน',
+    job: 'เทียบงบกำไรขาดทุนเดือน มิ.ย. ที่สำนักงานบัญชีส่งกลับมา กับใบสรุปนำส่ง', data: 'ใบนำส่ง (ตามเอกสารครบแล้ว): ค่าเช่า 30,000 / โฆษณา 18,000 / ค่าไฟ 6,500 / ค่าขนส่ง 9,200 / โน้ตบุ๊ก 32,000 แจ้งว่าเป็นสินทรัพย์ / ค่าทำบัญชี 8,000 / ค่ารับรอง 4,300\nงบที่ได้กลับมา: รายได้ 400,000 / ต้นทุนขาย 240,000 / ค่าเช่า 30,000 / โฆษณา 18,000 / ค่าไฟ 5,600 / ค่าขนส่ง 9,200 / อุปกรณ์สำนักงาน 32,000 / ค่าทำบัญชี 8,000 / เงินเดือน 60,000 / ขาดทุน 2,800', rule: 'เงินเดือนส่งแยกและตรวจแล้วว่าถูก ยังไม่คิดค่าเสื่อมของโน้ตบุ๊ก แต่ให้ระบุไว้ว่ายังไม่ได้คิด', form: 'ตาราง รายการ / ที่ส่งไป / ในงบ / ผลต่อกำไร แล้วร่างอีเมลถามสำนักงานบัญชีแบบสุภาพ', check: 'ไล่จากขาดทุน 2,800 ไปถึงกำไรหลังแก้ทีละขั้น',
+    ans: 'เจอ 3 จุด: ค่าไฟลงขาด 900, โน้ตบุ๊ก 32,000 ลงเป็นค่าใช้จ่าย และค่ารับรอง 4,300 ตกหล่น กำไรหลังแก้ −2,800 − 900 + 32,000 − 4,300 = 24,000 ก่อนค่าเสื่อม จากขาดทุนกลายเป็นกำไร' },
+  { n: 'Analysis เข้าที่ประชุม', why: 'บอกว่าเกิดอะไร เพราะอะไร และต้องตัดสินใจเรื่องไหน', help: ['แยกสาเหตุของผลต่าง', 'ย่อเป็นหนึ่งหน้า', 'ซ้อมตอบคำถามผู้บริหาร'], stop: 'สาเหตุทางธุรกิจ ต้องถามคนที่รับผิดชอบ อย่าให้ AI แต่ง',
+    job: 'วิเคราะห์ผลเดือน มิ.ย. เทียบ budget และเดือนก่อน เพื่อนำเสนอ 5 นาที', data: 'รายได้: พ.ค. 380,000 / budget 420,000 / จริง 400,000\nต้นทุนขาย: พ.ค. 220,400 / budget 243,600 / จริง 240,000\nค่าใช้จ่าย: พ.ค. 128,000 / budget 130,000 / จริง 136,000', rule: 'แยกผลต่างกำไรเป็น 3 ส่วน: ยอดขายต่ำกว่าแผน, อัตรากำไรขั้นต้นเปลี่ยน, ค่าใช้จ่ายเกินแผน สาเหตุที่ไม่มีในข้อมูลให้เขียนเป็นคำถาม', form: 'หนึ่งหน้า: ข้อสรุป 1 ประโยค / ตาราง / สาเหตุ 3 ข้อ / เรื่องที่ขอให้ที่ประชุมตัดสินใจ / คำถามที่น่าจะโดนถาม 5 ข้อ', check: 'ผลต่าง 3 ส่วนรวมกันต้องเท่ากับผลต่างกำไรเทียบ budget',
+    ans: 'กำไรจริง 24,000 ต่ำกว่า budget 46,400 อยู่ 22,400 มาจากยอดขายต่ำกว่าแผน 8,400 อัตรากำไรขั้นต้นลดจาก 42% เหลือ 40% ทำให้หายไป 8,000 และค่าใช้จ่ายเกิน 6,000 ส่วนเดือนก่อนกำไร 31,600' },
+  { n: 'ทำ Forecast ครั้งแรก', why: 'เริ่มจาก driver ไม่กี่ตัว แล้วลองกรณีแย่', help: ['แยกค่าใช้จ่ายคงที่กับผันแปร', 'คำนวณหลาย scenario', 'เขียนสูตรลง Excel'], stop: 'สมมติฐานการเติบโตและเป้าที่จะใช้จริง',
+    job: 'ทำ forecast กำไร ก.ค. ถึง ก.ย. พร้อมกรณีแย่และจุดคุ้มทุน', data: 'ฐานเดือน มิ.ย.: รายได้ 400,000 / ต้นทุนขาย 60% ของรายได้\nค่าขนส่ง 9,200 ผันแปรตามรายได้ (2.3%)\nค่าใช้จ่ายคงที่ต่อเดือน: ค่าเช่า 30,000 / ค่าทำบัญชี 8,000 / เงินเดือน 60,000 / โฆษณา 18,000 / ค่าไฟ 6,500 / ค่ารับรอง 4,300', rule: 'รายได้เพิ่มเดือนละ 20,000 กรณีแย่ให้ต้นทุนขายเป็น 62% โดยรายได้เท่าเดิม ยังไม่คิดค่าเสื่อม', form: 'ตารางสมมติฐานแยกจากตารางผลลัพธ์ พร้อมสูตร Excel ที่อ้างช่องสมมติฐาน', check: 'ใส่รายได้ 400,000 แล้วต้องได้กำไร 24,000 เท่ากับเดือน มิ.ย.',
+    ans: 'กำไร ก.ค. 31,540, ส.ค. 39,080, ก.ย. 46,620 รวม 117,240 กรณีแย่เหลือ 90,840 จุดคุ้มทุนคือรายได้ประมาณ 336,340 ต่อเดือน' },
+];
+// Practice by role. Every figure is made up; the answer key is checked by the page test.
+const roles = {
+  ap: { g: 0, n: 'เจ้าหนี้ (AP)', why: 'จับคู่เอกสารสามฝั่งก่อนจ่ายเงิน', help: ['เทียบใบสั่งซื้อ ใบรับของ และใบแจ้งหนี้', 'หาใบแจ้งหนี้ที่อาจซ้ำ', 'จัดตารางจ่ายตามวันครบกำหนด'], stop: 'อนุมัติจ่าย และเปลี่ยนเลขบัญชีผู้ขาย',
+    job: 'เทียบใบสั่งซื้อ ใบรับของ และใบแจ้งหนี้ หาใบที่ยังจ่ายไม่ได้', data: 'PO-11 สั่ง 100 ชิ้น ชิ้นละ 50 / รับ 90 ชิ้น / แจ้งหนี้ 100 ชิ้น 5,000\nPO-12 สั่ง 20 ชิ้น ชิ้นละ 300 / รับ 20 ชิ้น / แจ้งหนี้ 20 ชิ้น 6,000\nPO-13 สั่ง 10 ชิ้น ชิ้นละ 1,200 / รับ 10 ชิ้น / แจ้งหนี้ 10 ชิ้น 12,500', rule: 'จ่ายได้เฉพาะจำนวนที่รับจริงในราคาตามใบสั่งซื้อ ยอดทั้งหมดก่อน VAT', form: 'ตาราง PO / แจ้งหนี้ / ยอดที่ควรจ่าย / ผลต่าง / สาเหตุ', check: 'ยอดแจ้งหนี้รวม 23,500',
+    ans: 'PO-12 จ่ายได้ 6,000 ส่วน PO-11 แจ้งเกินของที่รับ 500 และ PO-13 คิดราคาเกิน 500 ยอดที่ควรจ่ายรวม 22,500 ต่าง 1,000' },
+  ar: { g: 0, n: 'ลูกหนี้ (AR)', why: 'รู้ว่าใครค้างนานแล้วต้องตามใครก่อน', help: ['จัดอายุหนี้', 'ร่างข้อความติดตาม', 'จับคู่เงินเข้ากับใบแจ้งหนี้'], stop: 'ให้ส่วนลด ตัดหนี้สูญ และส่งเรื่องให้ทนาย',
+    job: 'จัดอายุหนี้ ณ 30 มิ.ย.', data: 'ใบ A 20,000 ครบกำหนด 20 มิ.ย.\nใบ B 35,000 ครบกำหนด 15 พ.ค.\nใบ C 8,000 ครบกำหนด 31 มี.ค.\nใบ D 12,000 ครบกำหนด 10 ก.ค.', rule: 'แบ่งช่วง ยังไม่ครบ / 1-30 / 31-60 / 61-90 / เกิน 90 วัน', form: 'ตาราง ใบ / ยอด / จำนวนวันที่เกิน / ช่วง แล้วรวมแต่ละช่วง', check: 'ยอดรวมทุกช่วงต้องเท่ากับ 75,000 และแสดงวิธีนับวัน',
+    ans: 'D ยังไม่ครบ 12,000, A เกิน 10 วัน 20,000, B เกิน 46 วัน 35,000, C เกิน 91 วัน 8,000 รวม 75,000 จุดที่ AI มักพลาดคือนับวันของใบ C' },
+  gl: { g: 0, n: 'แยกประเภท (GL)', why: 'หาสาเหตุที่งบทดลองไม่ลงตัว', help: ['หารายการผิดปกติ', 'เทียบบัญชีย่อยกับบัญชีคุม', 'เขียนคำอธิบายรายการปรับปรุง'], stop: 'ลงรายการปรับปรุงจริง และแก้งวดที่ปิดแล้ว',
+    job: 'หาว่างบทดลองไม่ลงตัวเพราะบัญชีไหน', data: 'เดบิต: เงินสด 30,000 / ลูกหนี้ 45,000 / ค่าเช่า 15,000 / เงินเดือน 60,000\nเครดิต: เจ้าหนี้ 25,000 / ทุน 29,600 / รายได้ 94,500\nรายละเอียดรายได้ในบัญชีแยกประเภท: 40,000 / 32,400 / 23,000', rule: 'ห้ามสร้างบัญชีพักเพื่อให้ยอดเท่ากัน', form: 'ยอดรวมสองฝั่ง ผลต่าง สาเหตุ และหลักฐาน', check: 'หลังแก้แล้วเดบิตต้องเท่ากับเครดิต',
+    ans: 'เดบิต 150,000 เครดิต 149,100 ต่าง 900 รายได้ที่ถูกคือ 95,400 แต่ยกมาเป็น 94,500 เลขสลับหลัก ผลต่างจึงหารด้วย 9 ลงตัว' },
+  fa: { g: 0, n: 'สินทรัพย์ถาวร', why: 'คิดค่าเสื่อมตามวันเริ่มใช้จริง', help: ['คำนวณค่าเสื่อม', 'เทียบทะเบียนกับบัญชีคุม', 'หารายการที่ตัดค่าเสื่อมครบแล้ว'], stop: 'กำหนดอายุใช้งาน ขายหรือตัดจำหน่าย',
+    job: 'คำนวณค่าเสื่อมปีแรกและมูลค่าตามบัญชีสิ้นปี', data: 'เครื่องจักรราคา 120,000 มูลค่าซาก 12,000 อายุ 5 ปี เริ่มใช้ 1 เม.ย. สิ้นปีบัญชี 31 ธ.ค.', rule: 'วิธีเส้นตรง คิดเป็นรายเดือน', form: 'แสดงสูตรทีละบรรทัด', check: 'ค่าเสื่อมปีแรกบวกมูลค่าตามบัญชีต้องเท่ากับราคาทุน',
+    ans: 'ปีเต็ม (120,000 − 12,000) ÷ 5 = 21,600 ใช้ 9 เดือนจึงเป็น 16,200 มูลค่าตามบัญชี 103,800' },
+  chief: { g: 0, n: 'สมุห์บัญชี', why: 'ปรับปรุงสิ้นงวดให้ครบก่อนปิดบัญชี', help: ['ทำรายการตรวจก่อนปิดงวด', 'ร่างรายการปรับปรุง', 'สรุปเรื่องค้างของทีม'], stop: 'อนุมัติปิดงวดและลงนามในงบ',
+    job: 'ทำรายการปรับปรุงสิ้นเดือน มิ.ย. และหากำไรหลังปรับ', data: 'กำไรก่อนปรับ 50,000\n1) 1 มิ.ย. จ่ายเบี้ยประกัน 12 เดือน 24,000 ลงเป็นค่าใช้จ่ายทั้งก้อน\n2) ค่าไฟ มิ.ย. ประมาณ 5,500 ยังไม่ได้ใบแจ้งหนี้\n3) รับค่าบริการล่วงหน้า มิ.ย.-ส.ค. 30,000 ลงเป็นรายได้ทั้งก้อน', rule: 'เกณฑ์คงค้าง แบ่งเท่ากันทุกเดือน', form: 'รายการเดบิตเครดิต และผลต่อกำไรแต่ละข้อ', check: 'ไล่จากกำไรก่อนปรับไปหลังปรับให้เห็นทุกขั้น',
+    ans: 'ประกันจ่ายล่วงหน้า +22,000 ค่าไฟค้างจ่าย −5,500 รายได้รับล่วงหน้า −20,000 กำไรหลังปรับ 46,500' },
+  conso: { g: 0, n: 'งบรวม', why: 'ตัดรายการระหว่างกันออกให้ครบ', help: ['จับคู่ยอดระหว่างกัน', 'ร่างรายการตัดบัญชี', 'อธิบายผลต่างอัตราแลกเปลี่ยน'], stop: 'ตัดสินว่ามีอำนาจควบคุมหรือไม่ และค่าความนิยม',
+    job: 'ทำรายได้ ต้นทุน และกำไรขั้นต้นรวม', data: 'บริษัทแม่ รายได้ 500,000 ต้นทุน 300,000\nบริษัทลูก (ถือหุ้น 100%) รายได้ 200,000 ต้นทุน 120,000\nแม่ขายให้ลูก 50,000 ลูกขายต่อให้คนนอกหมดแล้ว\nแม่มีลูกหนี้ลูก 15,000 ลูกมีเจ้าหนี้แม่ 15,000', rule: 'ตัดรายการระหว่างกันทั้งหมด', form: 'ตาราง แม่ / ลูก / รายการตัด / รวม', check: 'กำไรขั้นต้นรวมไม่ควรเปลี่ยน เพราะไม่มีสินค้าเหลือในกลุ่ม',
+    ans: 'รายได้รวม 650,000 ต้นทุนรวม 370,000 กำไรขั้นต้น 280,000 และตัดลูกหนี้กับเจ้าหนี้ระหว่างกัน 15,000' },
+  cost: { g: 1, n: 'ต้นทุน', why: 'รู้ต้นทุนต่อหน่วยและกำไรจริง', help: ['คำนวณต้นทุนต่อหน่วย', 'ลองเปลี่ยนสมมติฐานแล้วดูผล', 'หาสินค้าที่กำไรบาง'], stop: 'เลือกเกณฑ์ปันส่วน และตั้งราคาขาย',
+    job: 'คำนวณต้นทุนต่อหน่วย ต้นทุนขาย และสินค้าคงเหลือ', data: 'วัตถุดิบ 40,000 ค่าแรง 25,000 ค่าใช้จ่ายการผลิต 15,000\nผลิตเสร็จ 1,000 ชิ้น ขาย 800 ชิ้น ชิ้นละ 120', rule: 'ไม่มีสินค้าต้นงวดและงานระหว่างทำ', form: 'แสดงสูตร แล้วสรุปกำไรขั้นต้น', check: 'ต้นทุนขายบวกสินค้าคงเหลือต้องเท่ากับต้นทุนผลิตทั้งหมด',
+    ans: 'ชิ้นละ 80 ต้นทุนขาย 64,000 สินค้าคงเหลือ 16,000 กำไรขั้นต้น 32,000' },
+  stock: { g: 1, n: 'สต็อก', why: 'แยกของขาดกับของเกิน ไม่ดูแค่ยอดสุทธิ', help: ['เทียบยอดนับกับยอดบัญชี', 'หาสินค้าไม่เคลื่อนไหว', 'เตรียมใบนับ'], stop: 'ปรับสต็อก และสรุปว่าของหายเพราะใคร',
+    job: 'สรุปผลต่างจากการตรวจนับ', data: 'สินค้า A บัญชี 50 นับได้ 48 ต้นทุน 200\nสินค้า B บัญชี 30 นับได้ 33 ต้นทุน 150\nสินค้า C บัญชี 100 นับได้ 90 ต้นทุน 20', rule: 'แสดงของขาดและของเกินแยกกัน ห้ามหักกลบอย่างเดียว', form: 'ตาราง สินค้า / ผลต่างชิ้น / ผลต่างบาท เรียงตามมูลค่า', check: 'แสดงทั้งยอดสุทธิและยอดรวมไม่คิดเครื่องหมาย',
+    ans: 'A ขาด 400, B เกิน 450, C ขาด 200 สุทธิขาด 150 แต่มูลค่าผลต่างทั้งหมดคือ 1,050' },
+  fpa: { g: 1, n: 'งบประมาณและวิเคราะห์ (FP&A)', why: 'อธิบายว่าพลาดเป้าเพราะอะไร', help: ['เทียบงบกับจริง', 'ทำหลายสถานการณ์', 'ร่างคำอธิบายให้ผู้บริหาร'], stop: 'สรุปสาเหตุโดยไม่มีหลักฐาน และเปลี่ยนเป้า',
+    job: 'เทียบงบประมาณกับผลจริง บอกว่ากำไรหายไปจากตรงไหน', data: 'รายได้ งบ 1,000,000 จริง 920,000\nต้นทุนขาย งบ 600,000 จริง 570,400\nค่าใช้จ่าย งบ 250,000 จริง 262,000', rule: 'แยกผลต่างที่ดีกับไม่ดีต่อกำไร', form: 'ตาราง งบ / จริง / ผลต่าง / % และสรุป 3 บรรทัด', check: 'ผลต่างทุกบรรทัดรวมกันต้องเท่ากับผลต่างกำไร',
+    ans: 'กำไรตามงบ 150,000 จริง 87,600 ต่ำกว่า 62,400 ต้นทุนขายดูเหมือนลดลง แต่คิดเป็น 62% ของรายได้ จากงบ 60%' },
+  cfo: { g: 1, n: 'CFO', why: 'เห็นช่วงเงินขาดมือก่อนเกิดจริง', help: ['ประมาณการกระแสเงินสด', 'เตรียมคำถามสำหรับที่ประชุม', 'ย่อรายงานยาวให้เหลือหน้าเดียว'], stop: 'กู้เงิน ลงทุน และสื่อสารกับผู้ถือหุ้น',
+    job: 'ทำประมาณการเงินสด 3 สัปดาห์ หาสัปดาห์ที่เสี่ยง', data: 'เงินสดต้นงวด 300,000\nสัปดาห์ 1 รับ 120,000 จ่าย 180,000\nสัปดาห์ 2 รับ 80,000 จ่าย 250,000\nสัปดาห์ 3 รับ 200,000 จ่าย 90,000', rule: 'ต้องมีเงินสดขั้นต่ำ 100,000', form: 'ตารางรายสัปดาห์ แล้วเสนอ 2 ทางเลือกพร้อมข้อเสีย', check: 'เงินปลายสัปดาห์ต้องเป็นเงินต้นสัปดาห์ถัดไป',
+    ans: 'ปลายสัปดาห์ 240,000 / 70,000 / 180,000 สัปดาห์ 2 ต่ำกว่าขั้นต่ำ 30,000' },
+  ctrl: { g: 2, n: 'Controller', why: 'แบ่งหน้าที่ไม่ให้คนเดียวทำได้ทั้งวงจร', help: ['หาจุดอ่อนการควบคุม', 'ร่างผังขั้นตอนงาน', 'ทำรายการตรวจของแต่ละรอบ'], stop: 'ให้สิทธิ์ในระบบ และยอมรับความเสี่ยง',
+    job: 'หาหน้าที่ที่ไม่ควรอยู่กับคนเดียวกัน', data: 'พนักงาน 1: เพิ่มผู้ขายในระบบ และอนุมัติจ่าย\nพนักงาน 2: บันทึกใบแจ้งหนี้\nพนักงาน 3: โอนเงิน และกระทบยอดธนาคาร', rule: 'มีพนักงาน 3 คนเท่าเดิม', form: 'ตาราง ความเสี่ยง / อาจเกิดอะไร / วิธีสลับหน้าที่', check: 'หลังสลับแล้ว ต้องไม่มีใครทั้งสร้างผู้ขายและอนุมัติ หรือทั้งโอนเงินและกระทบยอด',
+    ans: 'พนักงาน 1 และ 3 มีหน้าที่ขัดกัน ทางแก้หนึ่งคือให้พนักงาน 2 เพิ่มผู้ขาย และให้พนักงาน 1 กระทบยอดธนาคาร ความเสี่ยงที่เหลือคือพนักงาน 2 ทั้งเพิ่มผู้ขายและบันทึกใบแจ้งหนี้ พนักงาน 1 จึงต้องตรวจเอกสารผู้ขายใหม่ก่อนอนุมัติ' },
+  erp: { g: 2, n: 'ผังบัญชีและ ERP', why: 'ย้ายยอดเข้าผังใหม่โดยไม่มียอดหาย', help: ['จับคู่ผังเก่ากับผังใหม่', 'เขียนคู่มือใช้ระบบ', 'ออกแบบข้อมูลทดสอบ'], stop: 'อนุมัติผังบัญชี และวันเริ่มใช้ระบบ',
+    job: 'จับคู่ผังบัญชีเก่ากับผังใหม่', data: 'เก่า: 1010 เงินสดย่อย 5,000 / 1020 เงินฝากธนาคาร 95,000 / 5110 ค่าน้ำ 1,200 / 5120 ค่าไฟ 4,800 / 5130 ค่ารับรอง 3,000\nใหม่: 1100 เงินสดและเงินฝาก / 5200 ค่าสาธารณูปโภค', rule: 'บัญชีที่ไม่มีคู่ให้ใส่ "รอตัดสินใจ" ห้ามยัดเข้าบัญชีใกล้เคียง', form: 'ตาราง รหัสเก่า / รหัสใหม่ / ยอด', check: 'ยอดรวมก่อนและหลังต้องเท่ากับ 109,000',
+    ans: '1100 รับยอด 100,000 และ 5200 รับยอด 6,000 ส่วนค่ารับรอง 3,000 ไม่มีคู่ ต้องรอตัดสินใจ รวม 109,000' },
+  tax: { g: 3, n: 'ภาษี', why: 'แยกภาษีซื้อที่ใช้ได้กับใช้ไม่ได้', help: ['ตรวจรายงานภาษีซื้อขาย', 'กระทบยอดภาษีกับบัญชี', 'เตรียมคำถามถามสรรพากร'], stop: 'ยื่นแบบ และเรื่องที่ตีความได้หลายทาง',
+    job: 'คำนวณ VAT ที่ต้องชำระเดือนนี้', data: 'ขาย 200,000 ภาษีขาย 14,000\nซื้อสินค้า 80,000 ภาษีซื้อ 5,600 ใบกำกับเต็มรูป\nซื้อของใช้ 10,000 ภาษีซื้อ 700 ใบกำกับอย่างย่อ\nค่ารับรอง 20,000 ภาษีซื้อ 1,400 ใบกำกับเต็มรูป', rule: 'ใบกำกับอย่างย่อและค่ารับรอง นำภาษีซื้อมาหักไม่ได้', form: 'ตาราง รายการ / ภาษี / ใช้ได้หรือไม่ / เหตุผล', check: 'ภาษีซื้อที่ใช้ได้บวกใช้ไม่ได้ต้องเท่ากับ 7,700',
+    ans: 'ภาษีซื้อใช้ได้ 5,600 ใช้ไม่ได้ 2,100 ต้องชำระ 8,400 ก่อนใช้กับงานจริงให้ตรวจเงื่อนไขกับกรมสรรพากร' },
+  pay: { g: 3, n: 'เงินเดือน', why: 'ตรวจยอดสุทธิโดยไม่เปิดเผยชื่อ', help: ['เขียนสูตรตรวจใน Excel', 'เทียบยอดรวมกับเดือนก่อน', 'ร่างคำตอบเรื่องสลิป'], stop: 'โอนเงินเดือน และใส่ข้อมูลเงินเดือนจริงในแชท',
+    job: 'ตรวจยอดสุทธิเงินเดือนและเขียนสูตร Excel สำหรับตรวจซ้ำ', data: 'รหัส 01 เงินเดือน 30,000 OT 2,000 หัก 1,500 สุทธิ 30,500\nรหัส 02 เงินเดือน 25,000 OT 0 หัก 1,250 สุทธิ 23,750\nรหัส 03 เงินเดือน 18,000 OT 1,500 หัก 900 สุทธิ 18,900', rule: 'สุทธิ = เงินเดือน + OT − รายการหัก', form: 'ตารางเทียบยอดที่ให้กับยอดที่คำนวณ แล้วต่อด้วยสูตร', check: 'บอกยอดโอนรวมที่ถูกต้อง',
+    ans: 'รหัส 03 ต้องเป็น 18,600 เกินไป 300 ยอดโอนรวมที่ถูกคือ 72,850 งานจริงให้เอาแค่สูตรไปใช้ใน Excel ไม่ต้องวางเงินเดือนลงแชท' },
+};
+const fields = ['การทำบัญชี', 'การบัญชีบริหาร', 'การวางระบบบัญชี', 'ภาษีและเงินเดือน'];
+const specs = [
+  ['บัญชีการเงิน', 'ทำงบให้คนนอกกิจการใช้', 'chief'], ['ตรวจสอบภายใน', 'หาจุดอ่อนของการควบคุม', 'ctrl'],
+  ['นิติบัญชี', 'สืบหาการทุจริตและเตรียมหลักฐาน', 'ap'], ['บัญชีภาครัฐ', 'คุมเงินงบประมาณของหน่วยงาน', 'fpa'],
+  ['บัญชีสหกรณ์', 'บัญชีและการตรวจสอบของสหกรณ์', 'gl'], ['กองทุนและองค์กรไม่แสวงกำไร', 'รายงานการใช้เงินตามวัตถุประสงค์', 'fpa'],
+  ['ทรัพย์สินที่ดูแลแทนผู้อื่น', 'ทรัสต์และกองมรดก', 'gl'], ['บัญชีระหว่างประเทศ', 'หลายประเทศ หลายสกุลเงิน', 'conso'],
+  ['รายงานความยั่งยืน (ESG)', 'รวบรวมข้อมูลจากหลายฝ่ายให้ตรวจสอบได้', 'erp'],
+];
+const roleBtn = (k, c) => `<button type="button" ${c} data-r="${k}">${roles[k].n.replace('&', '&amp;')}</button>`;
+$('#pick').innerHTML = fields.map((f, i) => `<div><b>${f}</b><div>${Object.keys(roles).filter(k => roles[k].g === i).map(k => roleBtn(k, 'aria-pressed="false"')).join('')}</div></div>`).join('');
+$('#spec').innerHTML = specs.map(s => `<tr><td data-l="สาย"><b>${s[0]}</b></td><td data-l="ทำอะไร">${s[1]}</td><td data-l="เริ่มจาก">${roleBtn(s[2], 'class="link"')}</td></tr>`).join('');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const practice = (r, id, hide) => `<article class="two" id="${id}"${hide ? ' hidden' : ''}><div><h3>${esc(r.n)}</h3><p>${r.why}</p>
+<b>งานที่ให้ AI ช่วยได้</b><ul>${r.help.map(h => `<li>${h}</li>`).join('')}</ul>
+<b>ต้องหยุดให้คนตัดสินใจ</b><p>${r.stop}</p><details><summary>ดูเฉลย</summary><p class="ans">${r.ans}</p></details></div>
+<div class="prompt"><header>ใบสั่งงานฝึก <button class="copy">คัดลอก</button></header><pre>${esc(`งาน: ${r.job}\n\nข้อมูล: (ข้อมูลสมมติ)\n${r.data}\n\nเงื่อนไข: ${r.rule} ใช้เฉพาะข้อมูลข้างบน ถ้าขาดอะไรให้ถาม ห้ามเดา\n\nรูปแบบ: ${r.form}\n\nวิธีตรวจ: ${r.check} ถ้าไม่ตรงให้บอก ห้ามปรับเอง`)}</pre></div></article>`;
+$('#flist').innerHTML = flow.map((r, i) => practice(r, 'flow-' + (i + 1))).join('');
+const order = Object.keys(roles);
+// All exercises exist from the start and are only shown or hidden, so an opened answer stays open.
+$('#rlist').innerHTML = order.map(k => practice(roles[k], 'role-' + k, true)).join('');
+const old = load('learn-ai-role', {});
+// Earlier versions saved one role as { k }.
+const picked = new Set((Array.isArray(old.ks) ? old.ks : [old.k || 'ap']).filter(k => Object.hasOwn(roles, k)));
+function showRoles() {
+  $$('#pick button').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.r)));
+  order.forEach(k => { $(`#role-${k}`).hidden = !picked.has(k); });
+  $('#rcount').textContent = picked.size ? `เลือกแล้ว ${picked.size} ตำแหน่ง` : 'ยังไม่ได้เลือก กดตำแหน่งด้านบนเพื่อดูโจทย์';
+}
+$('#roles').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]');
+  if (!b) return;
+  const k = b.dataset.r, link = b.classList.contains('link');
+  if (!link && picked.has(k)) picked.delete(k); else picked.add(k);
+  showRoles();
+  store('learn-ai-role', { ks: [...picked] });
+  if (link) $(`#role-${k}`).scrollIntoView();
+});
+showRoles();
+
+// Progress is a per-browser convenience; the page works without storage.
+const KEY = 'learn-ai-days';
+const saved = load(KEY, {});
+const mark = () => $$('nav [data-d]').forEach(a => a.classList.toggle('ok', $('#d' + a.dataset.d).checked));
+$$('.done input').forEach(i => {
+  i.checked = !!saved[i.id];
+  i.addEventListener('change', () => {
+    saved[i.id] = i.checked;
+    store(KEY, saved);
+    mark();
+  });
+});
+mark();
+}
+</script>
+</body>
+</html>

@@ -13,8 +13,10 @@ New-Item -ItemType Directory -Force -Path $Build | Out-Null
 try {
   # Base: everything except dev-only folders/files
   $skip = @(".git", "companies", "scripts", "tests", ".github", ".tmp", ".kouen-worktrees", ".claude", "dist", "CLAUDE.md", ".gitignore", ".gitattributes", ".DS_Store")
-  Get-ChildItem -Force -Path $Root | Where-Object { $skip -notcontains $_.Name } |
+  Get-ChildItem -Force -Path $Root | Where-Object { $skip -notcontains $_.Name -and $_.Extension -ne ".html" } |
     ForEach-Object { Copy-Item -Recurse -Force -Path $_.FullName -Destination $Build }
+  $learnAi = Join-Path $Build "docs\learn-ai"
+  if (Test-Path $learnAi) { Remove-Item -Recurse -Force $learnAi }
 
   $Name = "thai-accounting-office"
   if ($Company -ne "") {
@@ -38,7 +40,7 @@ try {
     $Name = "$Name-$Company"
   }
 
-  Get-ChildItem -Recurse -Force -Path $Build -Include ".DS_Store",".gitkeep" | Remove-Item -Force
+  Get-ChildItem -Recurse -Force -Path $Build -Include ".DS_Store",".gitkeep","*.html" | Remove-Item -Force
   $Zip = Join-Path $Out "$Name.zip"; $File = Join-Path $Out "$Name.plugin"
   Remove-Item -Force -ErrorAction SilentlyContinue $Zip, $File
   # ZipFile (not Compress-Archive): entry names use '/' so the package opens on every OS
